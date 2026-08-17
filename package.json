@@ -1,0 +1,36 @@
+{
+  "name": "stylr-2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch server/server.ts",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "start": "NODE_ENV=production node dist-server/server/server.js",
+    "typecheck": "tsc --noEmit",
+    "deploy": "export CLOUDSDK_AUTH_ACCESS_TOKEN=$(gcloud auth application-default print-access-token 2>/dev/null || true); gcloud run deploy stylr-app --project=stylr-2026-app --source=. --region=us-central1 --allow-unauthenticated --port=8080 --cpu=1 --memory=1Gi --min-instances=0 --service-account=stylr-runtime@stylr-2026-app.iam.gserviceaccount.com --set-secrets=\"YOUCAM_KEY=youcam-key:latest,YOUCAM_SECRET=youcam-secret:latest,GEMINI_API_KEY=gemini-key:latest\""
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.0.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

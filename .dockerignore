@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+*.env
+node_modules
+dist
+dist-server
+uploads/*
+!uploads/.gitkeep
+.DS_Store
+*.log
+.npm
+coverage
+.vscode
+.idea
